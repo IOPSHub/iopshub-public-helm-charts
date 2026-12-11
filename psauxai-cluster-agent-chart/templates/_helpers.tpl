@@ -63,7 +63,7 @@ Create the name of the service account to use
 
 {{/* Load only webhook defaults from the optional deployment Secret. */}}
 {{- define "psauxai-cluster-agent.webhookEnv" -}}
-{{- if .Values.webhookSecret.enabled }}
+{{- if (default dict .Values.webhookSecret).enabled }}
 env:
   {{- range $key := list "DEFAULT_GCHAT_WEBHOOK_URL" "DEFAULT_GCHAT_CRITICAL_WEBHOOK_URL" }}
   - name: {{ $key }}

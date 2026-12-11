@@ -207,7 +207,7 @@ appConfigmap:
 appSecrets:
   enabled: false
 
-# The agent starts when the webhook Secret or either key is absent.
+# Webhook keys are optional. Enabling appSecrets separately requires its Secret.
 webhookSecret:
   enabled: false
 
