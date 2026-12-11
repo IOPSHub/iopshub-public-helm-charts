@@ -207,6 +207,10 @@ appConfigmap:
 appSecrets:
   enabled: false
 
+# Webhook keys are optional. Enabling appSecrets separately requires its Secret.
+webhookSecret:
+  enabled: false
+
 # Persistent Volume Claim configuration
 persistence:
   enabled: true

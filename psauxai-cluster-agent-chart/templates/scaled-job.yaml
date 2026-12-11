@@ -33,6 +33,7 @@ spec:
           {{- toYaml .Values.podSecurityContext | nindent 10 }}
         containers:
           - name: {{ include "base-chart.fullname" . }}
+            {{- include "psauxai-cluster-agent.webhookEnv" . | nindent 12 }}
             {{- if and .Values.appConfigmap.enabled .Values.appSecrets.enabled }}
             envFrom:
               - configMapRef:

@@ -42,6 +42,7 @@ spec:
       {{- end }}
       containers:
         - name: {{ include "base-chart.fullname" . }}
+          {{- include "psauxai-cluster-agent.webhookEnv" . | nindent 10 }}
           {{- if and .Values.appConfigmap.enabled .Values.appSecrets.enabled }}
           envFrom:
             - configMapRef:
