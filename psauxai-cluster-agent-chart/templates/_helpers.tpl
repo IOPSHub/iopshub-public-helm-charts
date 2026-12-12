@@ -60,3 +60,9 @@ Create the name of the service account to use
 {{- default "default" .Values.serviceAccount.name }}
 {{- end }}
 {{- end }}
+
+{{/* Supply defaults for upgrades that use --reuse-values from pre-managed-drain charts. */}}
+{{- define "managedDrain.settings" -}}
+{{- $defaults := dict "mode" "disabled" "leaseNamespace" .Release.Namespace "leaseName" "psaux-managed-drain" "createLease" true -}}
+{{- mustMergeOverwrite $defaults (default dict .Values.managedDrain) | toYaml -}}
+{{- end -}}

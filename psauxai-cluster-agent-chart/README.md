@@ -15,7 +15,7 @@ After an interruption, the EKS update ID identifies the scale request. The worke
 
 ## Managed On-Demand drains
 
-Use `managedDrain.mode: observe` for eligibility reporting and `enforce` for execution on a compatible agent and API. The default is `disabled`. All participating installations on the same physical cluster must use the same `managedDrain.leaseName` and `managedDrain.leaseNamespace`. The namespace defaults to the Helm release namespace. Designate one installation to create the shared object, and set `managedDrain.createLease: false` on other installations. Release the active claim and stop enforcing before removing its Lease.
+The continuously running Deployment owns reconciliation and deadline handling. CronJob and ScaledJob installs support only disabled mode. Use `managedDrain.mode: observe` for eligibility reporting and `enforce` for execution on a compatible agent and API. The default is `disabled`. All participating installations on the same physical cluster must use the same `managedDrain.leaseName` and `managedDrain.leaseNamespace`. The namespace defaults to the Helm release namespace. Designate one installation to create the shared object, and set `managedDrain.createLease: false` on other installations. Release the active claim and stop enforcing before removing its Lease.
 
 The agent needs read-only EC2 discovery actions `ec2:DescribeInstances` and `ec2:DescribeSecurityGroups` in the configured AWS region, in addition to its existing EKS, EC2 and Auto Scaling inventory reads. Apply these to the agent workload identity through the installation's IAM policy. The Kubernetes role grants PDB and storage discovery when this feature is enabled. Only the named Lease can be updated.
 

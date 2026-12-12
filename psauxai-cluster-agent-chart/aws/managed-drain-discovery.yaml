@@ -9,7 +9,10 @@ Resources:
     Type: AWS::IAM::RolePolicy
     Properties:
       RoleName: !Ref AgentRoleName
-      PolicyName: !Sub "${AWS::StackName}-discovery"
+      PolicyName: !Join
+        - "-"
+        - - psaux-drain-discovery
+          - !Select [2, !Split ["/", !Ref "AWS::StackId"]]
       PolicyDocument:
         Version: "2012-10-17"
         Statement:
