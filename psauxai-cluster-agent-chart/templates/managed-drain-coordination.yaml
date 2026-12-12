@@ -1,0 +1,43 @@
+{{- $drain := include "managedDrain.settings" . | fromYaml }}
+{{- if not (has $drain.mode (list "disabled" "observe" "enforce")) }}
+{{- fail "managedDrain.mode must be disabled, observe or enforce" }}
+{{- end }}
+{{- if ne $drain.mode "disabled" }}
+{{- if or .Values.cronJob.enabled .Values.scaledJob.enabled }}
+{{- fail "managed drain requires the continuously running Deployment" }}
+{{- end }}
+{{- $ns := default .Release.Namespace $drain.leaseNamespace }}
+{{- $role := printf "%s-drain-%s" (include "base-chart.fullname" .) (.Release.Namespace | sha256sum | trunc 8) }}
+{{- if $drain.createLease }}
+apiVersion: coordination.k8s.io/v1
+kind: Lease
+metadata:
+  name: {{ $drain.leaseName }}
+  namespace: {{ $ns }}
+---
+{{- end }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ $role }}
+  namespace: {{ $ns }}
+rules:
+  - apiGroups: ["coordination.k8s.io"]
+    resources: ["leases"]
+    resourceNames: [{{ $drain.leaseName | quote }}]
+    verbs: ["get", "update"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ $role }}
+  namespace: {{ $ns }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "base-chart.serviceAccountName" . }}
+    namespace: {{ .Release.Namespace }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ $role }}
+{{- end }}

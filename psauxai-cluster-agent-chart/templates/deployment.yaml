@@ -1,3 +1,4 @@
+{{- $drain := include "managedDrain.settings" . | fromYaml }}
 {{- if and (not .Values.cronJob.enabled) (not .Values.scaledJob.enabled) }}
 apiVersion: apps/v1
 kind: Deployment
@@ -42,7 +43,14 @@ spec:
       {{- end }}
       containers:
         - name: {{ include "base-chart.fullname" . }}
-          {{- include "psauxai-cluster-agent.webhookEnv" . | nindent 10 }}
+          env:
+            {{- include "psauxai-cluster-agent.webhookEntries" . | trim | nindent 12 }}
+            - name: MANAGED_DRAIN_MODE
+              value: {{ $drain.mode | quote }}
+            - name: MANAGED_DRAIN_LEASE_NAME
+              value: {{ $drain.leaseName | quote }}
+            - name: MANAGED_DRAIN_LEASE_NAMESPACE
+              value: {{ default .Release.Namespace $drain.leaseNamespace | quote }}
           {{- if and .Values.appConfigmap.enabled .Values.appSecrets.enabled }}
           envFrom:
             - configMapRef:

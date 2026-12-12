@@ -218,3 +218,10 @@ persistence:
   storageClass: "gp3"
   size: 5Gi
   accessMode: ReadWriteOnce
+
+# Install one coordination Lease per physical cluster, shared across agent installations.
+managedDrain:
+  mode: disabled
+  leaseName: psaux-managed-drain
+  leaseNamespace: ""
+  createLease: true
