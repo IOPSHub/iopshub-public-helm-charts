@@ -62,16 +62,29 @@ Create the name of the service account to use
 {{- end }}
 
 {{/* Load only webhook defaults from the optional deployment Secret. */}}
-{{- define "psauxai-cluster-agent.webhookEnv" -}}
+{{- define "psauxai-cluster-agent.webhookEntries" -}}
 {{- if (default dict .Values.webhookSecret).enabled }}
+{{- range $key := list "DEFAULT_GCHAT_WEBHOOK_URL" "DEFAULT_GCHAT_CRITICAL_WEBHOOK_URL" }}
+- name: {{ $key }}
+  valueFrom:
+    secretKeyRef:
+      name: {{ include "base-chart.fullname" $ }}
+      key: {{ $key }}
+      optional: true
+
+{{- end }}
+{{- end }}
+{{- end }}
+
+{{- define "psauxai-cluster-agent.webhookEnv" -}}
+{{- with (include "psauxai-cluster-agent.webhookEntries" . | trim) }}
 env:
-  {{- range $key := list "DEFAULT_GCHAT_WEBHOOK_URL" "DEFAULT_GCHAT_CRITICAL_WEBHOOK_URL" }}
-  - name: {{ $key }}
-    valueFrom:
-      secretKeyRef:
-        name: {{ include "base-chart.fullname" $ }}
-        key: {{ $key }}
-        optional: true
-  {{- end }}
+  {{- . | nindent 2 }}
 {{- end }}
 {{- end }}
+
+{{/* Supply defaults for upgrades that use --reuse-values from pre-managed-drain charts. */}}
+{{- define "managedDrain.settings" -}}
+{{- $defaults := dict "mode" "disabled" "leaseNamespace" .Release.Namespace "leaseName" "psaux-managed-drain" "createLease" true -}}
+{{- mustMergeOverwrite $defaults (default dict .Values.managedDrain) | toYaml -}}
+{{- end -}}
