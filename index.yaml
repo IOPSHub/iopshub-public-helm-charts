@@ -3,6 +3,16 @@ entries:
   psauxai-cluster-agent-chart:
   - apiVersion: v2
     appVersion: 1.16.0
+    created: "2026-12-12T08:01:42.546607314Z"
+    description: A Helm chart for Kubernetes
+    digest: bb3c40a668bb619b8f004f7b4c3c6baf2a1aa6392b1d4a1fb7df4cabcecad4e6
+    name: psauxai-cluster-agent-chart
+    type: application
+    urls:
+    - https://github.com/IOPSHub/iopshub-public-helm-charts/releases/download/psauxai-cluster-agent-chart-0.1.14/psauxai-cluster-agent-chart-0.1.14.tgz
+    version: 0.1.14
+  - apiVersion: v2
+    appVersion: 1.16.0
     created: "2026-12-11T06:18:04.7154926Z"
     description: A Helm chart for Kubernetes
     digest: 818357af4410036c07146a10638ef48d1a95b2e1958d5076120e09d1a80c3f60
@@ -131,4 +141,4 @@ entries:
     urls:
     - https://github.com/IOPSHub/iopshub-public-helm-charts/releases/download/psauxai-cluster-agent-chart-0.1.1/psauxai-cluster-agent-chart-0.1.1.tgz
     version: 0.1.1
-generated: "2026-12-11T06:18:04.715546267Z"
+generated: "2026-12-12T08:01:42.546695612Z"
