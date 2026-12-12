@@ -1,0 +1,23 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Regional instance and security group discovery for PSAUX managed node drains
+Parameters:
+  AgentRoleName:
+    Type: String
+    Description: Existing agent workload identity IAM role name
+Resources:
+  DrainDiscoveryPolicy:
+    Type: AWS::IAM::RolePolicy
+    Properties:
+      RoleName: !Ref AgentRoleName
+      PolicyName: !Sub "${AWS::StackName}-discovery"
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action:
+              - ec2:DescribeInstances
+              - ec2:DescribeSecurityGroups
+            Resource: "*"
+            Condition:
+              StringEquals:
+                aws:RequestedRegion: !Ref AWS::Region

@@ -3,6 +3,14 @@ kind: ClusterRole
 metadata:
   name: {{ include "base-chart.fullname" . }}
 rules:
+{{- if ne .Values.managedDrain.mode "disabled" }}
+  - apiGroups: ["policy"]
+    resources: ["poddisruptionbudgets"]
+    verbs: ["get", "list"]
+  - apiGroups: ["storage.k8s.io"]
+    resources: ["csinodes", "storageclasses"]
+    verbs: ["get"]
+{{- end }}
   - apiGroups: [""]
     resources: ["nodes"]
     verbs: ["get", "list", "watch", "patch", "update"]

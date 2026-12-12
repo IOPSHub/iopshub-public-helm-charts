@@ -42,6 +42,13 @@ spec:
       {{- end }}
       containers:
         - name: {{ include "base-chart.fullname" . }}
+          env:
+            - name: MANAGED_DRAIN_MODE
+              value: {{ .Values.managedDrain.mode | quote }}
+            - name: MANAGED_DRAIN_LEASE_NAME
+              value: {{ .Values.managedDrain.leaseName | quote }}
+            - name: MANAGED_DRAIN_LEASE_NAMESPACE
+              value: {{ default .Release.Namespace .Values.managedDrain.leaseNamespace | quote }}
           {{- if and .Values.appConfigmap.enabled .Values.appSecrets.enabled }}
           envFrom:
             - configMapRef:
