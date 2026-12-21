@@ -66,6 +66,7 @@ rules:
   - apiGroups: ["batch"]
     resources: ["jobs"]
     verbs: ["create","get","list","watch"]
+{{- /* Keep CronJob discovery separate so it cannot inherit Job creation permissions. */}}
   - apiGroups: ["batch"]
     resources: ["cronjobs"]
     verbs: ["list"]
