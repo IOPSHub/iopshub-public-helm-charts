@@ -66,6 +66,9 @@ rules:
   - apiGroups: ["batch"]
     resources: ["jobs"]
     verbs: ["create","get","list","watch"]
+  - apiGroups: ["batch"]
+    resources: ["cronjobs"]
+    verbs: ["list"]
   - apiGroups: [ "rbac.authorization.k8s.io" ]
     resources:
       - roles
