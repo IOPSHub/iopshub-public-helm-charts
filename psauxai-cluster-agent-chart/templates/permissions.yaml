@@ -41,7 +41,7 @@ rules:
     verbs: ["get","list","watch"]
   - apiGroups: ["apps"]
     resources: ["replicasets"]
-    verbs: ["get"]
+    verbs: ["get", "list"]
   - apiGroups: [""]
     resources: ["persistentvolumeclaims", "persistentvolumes"]
     verbs: ["get"]
