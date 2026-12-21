@@ -41,7 +41,7 @@ rules:
     verbs: ["get","list","watch"]
   - apiGroups: ["apps"]
     resources: ["replicasets"]
-    verbs: ["get"]
+    verbs: ["get", "list"]
   - apiGroups: [""]
     resources: ["persistentvolumeclaims", "persistentvolumes"]
     verbs: ["get"]
@@ -66,6 +66,10 @@ rules:
   - apiGroups: ["batch"]
     resources: ["jobs"]
     verbs: ["create","get","list","watch"]
+{{- /* Keep CronJob discovery separate so it cannot inherit Job creation permissions. */}}
+  - apiGroups: ["batch"]
+    resources: ["cronjobs"]
+    verbs: ["list"]
   - apiGroups: [ "rbac.authorization.k8s.io" ]
     resources:
       - roles
